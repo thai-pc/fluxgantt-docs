@@ -35,6 +35,9 @@ const gantt = createGantt({
 or a cycle) throws at construction — FluxGantt rejects bad data rather than best-effort loading
 it.
 
+Since core 0.13.0 a link also throws when an end names a task that does not exist, when `type` is not
+`FS`/`SS`/`FF`/`SF`, or when `lag` is not finite or over 100,000 hours either way.
+
 ## Linking at runtime
 
 ```ts

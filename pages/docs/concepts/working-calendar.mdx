@@ -53,6 +53,11 @@ const gantt = createGantt({ tasks: [/* … */], calendar });
 
 The calendar is immutable for the life of the instance in v1 (there is no `setCalendar()`).
 
+Since core 0.13.0, `createGantt()` checks the calendar: a time zone, `"HH:MM"` time or holiday that
+does not parse throws. An out-of-range time also throws; `"24:00"` used to be read as `23:00`, so end
+a day at `"23:59"`. A calendar with no working time is accepted, and scheduling over it fails at
+once.
+
 ## Calendar-aware helpers
 
 The same functions the engine uses internally are exported for your own date math:
