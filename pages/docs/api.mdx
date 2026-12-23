@@ -70,6 +70,7 @@ and `withGridEditing` to that composition ([React](/docs/frameworks/react#grid-c
 | `messages` | `GanttMessages` | — | Accessible-name builders for a non-English host. See [i18n](/docs/i18n). Construction-time only. |
 | `readOnly` | `boolean` | `false` | When `true`, `mount()` wires no drag gestures (with `withInteraction` applied; click-select and keyboard nav stay live). |
 | `enableDependencyDrag` | `boolean` | `true` | `false` renders no connector handles and wires no drag-create-dependency; move and resize stay available, and `linkTasks()` / `dependencies` are unaffected. Works in both renderers: in Canvas mode the handles are drawn on a hover/selection overlay instead of the painted chart. `readOnly: true` still wins. Construction-time only. |
+| `enableCriticalPath` | `boolean` | `true` | Since core 0.12.0. `false` stops the mounted chart from computing or highlighting the critical path; `computeCriticalPath()` is unaffected. Construction-time only. |
 | `schedulingMode` | `SchedulingMode` | `'manual'` | `'auto'` cascades dependents on move/resize. |
 | `initialCollapsed` | `readonly TaskId[]` | `[]` | Tasks to start collapsed. Unknown or leaf ids are dropped silently; fires no `collapse:changed`. |
 | `historyLimit` | `number` | `100` | Undo entries retained. Oldest is evicted past the limit (ring buffer). `0` opts out of undo/redo entirely without affecting anything else. Must be a non-negative integer — throws at construction otherwise. Construction-time only. |
@@ -78,6 +79,25 @@ and `withGridEditing` to that composition ([React](/docs/frameworks/react#grid-c
 | `rtl` | `boolean` | `false` | Mirror the chart for right-to-left locales: earliest date and label column at the right, upright glyphs, native RTL scrolling. Applied by [`withRtl`](/docs/rtl); the base bundle only carries the field. Construction-time only (rebuild, or change `key` in a wrapper, to switch). |
 | `rollup` | `RollupProvider` | — | Draw each parent at its rolled-up span (earliest descendant start to latest descendant end, duration-weighted progress) instead of its authored dates. Pass the core implementation: `rollup: computeRollup` (from `@fluxgantt/core`). Derived on read: `getTasks()`, export, undo and critical path still see authored dates. Mounted charts only. Construction-time only. See [Hierarchy](/docs/concepts/hierarchy). |
 | `onTaskChange` | `(task, prev) => void` | — | Catch-all fired whenever a task field changes. For a bus-level equivalent that also says which fields changed, see [`task:updated`](#taskupdated-experimental). |
+
+## Input validation
+
+Since core 0.12.0 and 0.13.0, bad input throws before anything is written. Earlier releases stored it.
+
+| Input | Throws when |
+|---|---|
+| Task `id` | It is empty or already in use. `addTask` no longer replaces a task; use `updateTask`. |
+| `start` / `end` | It does not parse in the calendar's time zone. A chart with at least one task needs `Temporal` as soon as it is created. |
+| `progress` | It is outside `0..1` or not finite. It is a fraction, not a percentage. |
+| `duration` | It is negative, not finite or over 100,000 working hours. |
+| `parent` | The parent chain leads back to the task (`addTask`, `createGantt`, `updateTask`, imports). |
+| Dependency | An end names a task that does not exist, `type` is not `FS`/`SS`/`FF`/`SF`, or `lag` is not finite or over 100,000 hours either way. |
+| Dated `constraint` | Its `date` is missing or does not parse. |
+| `calendar` | The time zone, an `"HH:MM"` time or a holiday does not parse. |
+
+`end` before `start` is still accepted (`detectConflicts` reports it as `invalid-span`), and so is a
+`parent` that does not exist. Some error messages changed between releases: match on behaviour, not
+on text.
 
 ## `GanttInstance` methods
 

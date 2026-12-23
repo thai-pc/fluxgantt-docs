@@ -457,7 +457,7 @@ the classes `fg-grid__editor-host`, `fg-grid__editor` (the `<input>`) and `fg-gr
 
 A chart that does not compose `withGridEditing` pays nothing for it: every other composition is
 byte-identical. `+ withRender + withInteraction + withGrid + withGridEditing` measures
-{/*sz:gridedit.2*/}28.65{/*/sz*/} KiB gzip (a report-only fixture), and every opt-in mixin composed is
-{/*sz:everything.2*/}39.14{/*/sz*/} KiB against a hard limit of 41.5 KiB. The editor itself is the lazy
+{/*sz:gridedit.2*/}28.77{/*/sz*/} KiB gzip (a report-only fixture), and every opt-in mixin composed is
+{/*sz:everything.2*/}39.31{/*/sz*/} KiB against a hard limit of 41.5 KiB. The editor itself is the lazy
 chunk above. These sizes exclude the Temporal polyfill (~45.8 KiB gzip), which runtimes without
 native Temporal (Node 22/24, older browsers) need.

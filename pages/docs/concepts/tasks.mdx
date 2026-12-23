@@ -20,6 +20,10 @@ const input: TaskInput = {
 };
 ```
 
+Since core 0.12.0 and 0.13.0 a task that cannot be scheduled is rejected, for example a date that
+does not parse, a `progress` outside `0..1` or an `id` already in use. See
+[Input validation](/docs/api#input-validation).
+
 `TaskInput` is `Omit<Task, 'id' | 'createdAt' | 'updatedAt'> & { id?: TaskId }`. That means:
 
 - **`name`, `start`, `end`, `progress`, `type` are required.** There is no default for `type`
