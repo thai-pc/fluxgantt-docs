@@ -17,9 +17,9 @@
     "check": "npm run typecheck && npm run check:imports"
   },
   "dependencies": {
-    "@fluxgantt/core": "0.13.4",
-    "@fluxgantt/react": "0.7.5",
-    "@fluxgantt/vue": "0.7.5"
+    "@fluxgantt/core": "0.13.5",
+    "@fluxgantt/react": "0.7.6",
+    "@fluxgantt/vue": "0.7.6"
   },
   "devDependencies": {
     "@js-temporal/polyfill": "^0.5.1",

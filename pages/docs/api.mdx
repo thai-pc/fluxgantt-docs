@@ -107,6 +107,12 @@ Core 0.13.4 also hardens against data that is valid but hostile:
 - Characters that XML forbids are removed from exported SVG, so one of them in a task name no longer
   breaks SVG or PNG export.
 
+Core 0.13.5 tightens import and export further:
+
+- CSV export also escapes cells that start with a line feed or a full-width `＝＋－＠`, and formula
+  characters that follow a `;`.
+- `importJson` rejects a `__proto__` key in `meta` and a non-ISO calendar annotation in a date.
+
 ## `GanttInstance` methods
 
 ### Tasks
