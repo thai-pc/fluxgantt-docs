@@ -1,6 +1,6 @@
 # Critical Path
 
-The critical path is the chain of tasks with zero slack — delay any of them and the whole
+The critical path is the chain of unfinished tasks with zero slack — delay any of them and the whole
 project finishes later. FluxGantt computes it with the classic CPM (Critical Path Method):
 topological sort → forward pass (early start/finish) → backward pass (late start/finish) →
 slack. It honors dependency type, lag/lead, and the working calendar.
@@ -36,7 +36,7 @@ interface TaskSchedule {
   readonly lateStart: Temporal.ZonedDateTime;
   readonly lateFinish: Temporal.ZonedDateTime;
   readonly slackHours: number;   // working hours, ≥ 0
-  readonly isCritical: boolean;  // true when slack ≈ 0
+  readonly isCritical: boolean;  // true when progress < 1 and slack ≈ 0
 }
 ```
 
@@ -52,11 +52,23 @@ for (const id of criticalTaskIds) {
 console.log('slack on build:', schedule.get(toTaskId('build'))?.slackHours);
 ```
 
+## Finished tasks
+
+Since core 0.14.0 a finished task (`progress >= 1`) is never critical, because it can no longer delay
+the project. There is no option to turn this off.
+
+- It has `isCritical: false`, is missing from `criticalTaskIds`, and is not highlighted or labelled
+  "critical path" in the chart or in exports.
+- Its `slackHours`, its early and late dates and `projectEnd` are unchanged. Zero slack no longer
+  implies `isCritical`, and `criticalTaskIds` is empty when every zero-slack task is finished.
+- Summary tasks are judged by their own stored `progress`, not by the progress that `rollup` derives
+  from their children. A parent drawn at 100% can still be critical.
+
 ## The `critical-path:computed` event
 
 When mounted, FluxGantt recomputes the critical path after an edit that can change the schedule
-(tasks added, removed or reordered, `start`/`end`/`duration`, dependencies), not after a rename,
-progress or colour change (since core 0.12.0). It emits `critical-path:computed` **only when the critical set actually changes** — not on
+(tasks added, removed or reordered, `start`/`end`/`duration`, dependencies, or, since core 0.14.0,
+`progress` crossing 100%), not after a rename, a colour change or any other progress change. It emits `critical-path:computed` **only when the critical set actually changes** — not on
 every mutation:
 
 ```ts
