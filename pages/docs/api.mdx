@@ -99,6 +99,14 @@ Since core 0.12.0 and 0.13.0, bad input throws before anything is written. Earli
 `parent` that does not exist. Some error messages changed between releases: match on behaviour, not
 on text.
 
+Core 0.13.4 also hardens against data that is valid but hostile:
+
+- Very large lags or dates centuries apart no longer freeze the page.
+- A far-future date no longer makes rendering throw: the time grid stops at 20,000 days.
+- `importCsv` applies its row and cell limits while it splits the file.
+- Characters that XML forbids are removed from exported SVG, so one of them in a task name no longer
+  breaks SVG or PNG export.
+
 ## `GanttInstance` methods
 
 ### Tasks
