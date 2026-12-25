@@ -129,8 +129,20 @@ import { importCsv } from '@fluxgantt/core/io';
 const { tasks } = importCsv(csvString);
 ```
 
-To replace the dataset of an ALREADY-LIVE instance (atomically, undoable), use the `withIo`
-instance methods of the same name instead: `gantt.importJson(input)` / `gantt.importCsv(csv)`.
+To replace the dataset of an ALREADY-LIVE instance atomically, use the `withIo` instance methods of
+the same name instead: `gantt.importJson(input)` / `gantt.importCsv(csv)`. An import cannot be
+undone: it clears the undo and redo history and the selection.
+
+## CSV and color parsing since core 0.15.0
+
+- `importCsv` no longer merges rows silently: a quote in the middle of an unquoted field is an
+  ordinary character, and an unterminated quoted field, or text after a closing quote, is rejected.
+- `importCsv` and `importJson` accept a leading byte order mark, and `importCsv` ignores blank lines
+  at the end of the file.
+- Both importers accept the `rgb()`, `rgba()`, `hsl()` and `hsla()` colors the renderers paint.
+- CSV export also escapes a formula character that follows a line break inside a cell. A multi-line
+  note with a line starting with `-` or `+` gets a `'` in front of that line.
+- Exports leave out a non-finite `priority` or `duration`, which the importers reject.
 
 ## Round-trips and validation
 
