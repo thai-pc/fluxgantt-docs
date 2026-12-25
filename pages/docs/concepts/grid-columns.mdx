@@ -51,7 +51,7 @@ withGrid(instance, {
 | Method | Returns | Purpose |
 |---|---|---|
 | `getGridColumns()` | `readonly GridColumn[]` | The resolved columns in display order (a new array each call), whether or not `collapseBelow` currently hides all but `name`. |
-| `setGridColumns(columns)` | `void` | Replaces the columns with one repaint. Throws a `RangeError` on invalid input and then changes nothing. |
+| `setGridColumns(columns)` | `void` | Replaces the columns with one repaint. Throws a `RangeError` on invalid input and then changes nothing. Since core 0.15.1 it also changes nothing when the columns are too wide for a Canvas chart, and throws. |
 | `resizeGridColumn(id, width)` | `boolean` | Sets one column's width (since 0.10.0). See [Resizing columns](#resizing-columns). |
 | `exportGridCsv()` | `string` | A CSV report of what the grid shows. Works without a DOM. See [CSV export](#csv-export). |
 
@@ -175,6 +175,8 @@ gantt.resizeGridColumn('nope', 160);  // false: unknown id
   repaint and one `column:resized` event.
 - It returns `true` when the width changed, and `false` for an unknown id, a non-finite width, a
   width that is already the current one (after clamping), or when `resizable` is `false`.
+- On a Canvas chart, since core 0.15.1, it also returns `false` and keeps the width when the new
+  width would make the chart wider than the browser's `<canvas>` limit.
 - It works headless (no mount needed) and is **not gated by `readOnly`**: widths are view state,
   not data.
 

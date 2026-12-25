@@ -131,6 +131,20 @@ function addQa() {
 </template>
 ```
 
+### Composing a mixin onto the ref
+
+The ref is a copy of the chart's bound methods, not the chart itself. Since `@fluxgantt/vue` 0.8.0
+its `instance` property is the real `GanttInstance`: pass that to core mixins. Since core 0.15.1,
+[`withIo`](/docs/import-export) also accepts the ref itself.
+
+```ts
+import { withIo } from '@fluxgantt/core/io';
+
+const exportJson = () => withIo(gantt.value!.instance).exportJson();
+```
+
+Other mixins throw when given the ref.
+
 ## The `useFluxGantt` composable
 
 ```ts
@@ -139,6 +153,9 @@ import { useFluxGantt } from '@fluxgantt/vue';
 const { containerRef, instance } = useFluxGantt({ tasks, dependencies });
 // bind containerRef to a <div ref="containerRef">; instance is the full GanttInstance.
 ```
+
+Since `@fluxgantt/vue` 0.8.0 the composable follows its container element: a `<div>` that appears
+after the first render (behind a `v-if`), or is replaced, gets the chart.
 
 ## Grid columns and cell editing
 
