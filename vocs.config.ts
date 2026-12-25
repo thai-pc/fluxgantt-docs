@@ -84,6 +84,10 @@ export default defineConfig({
       items: [{ text: 'JSON, CSV, SVG, PNG', link: '/docs/import-export' }],
     },
     {
+      text: 'AI',
+      items: [{ text: 'MCP Server', link: '/docs/mcp' }],
+    },
+    {
       text: 'Frameworks',
       items: [
         { text: 'React', link: '/docs/frameworks/react' },
