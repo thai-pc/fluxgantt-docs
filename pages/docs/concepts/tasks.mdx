@@ -49,6 +49,14 @@ does not parse, a `progress` outside `0..1` or an `id` already in use. See
 | `color` | `string` | Whitelist-validated (valid CSS color) before it reaches the DOM. |
 | `meta` | `Record<string, unknown>` | Free-form user data. Untrusted when displayed. |
 
+:::warning
+**`constraint` does not move anything yet.** It is validated, stored and round-tripped through JSON
+export/import (CSV leaves it out), but the chart, the cascade and `gantt.computeCriticalPath()`
+ignore it: a task marked `must-start-on` is scheduled like any other. Constraint scheduling is
+planned for the Pro tier, which is not on sale. The standalone `computeCriticalPath()` accepts a
+`resolveConstraint` option (experimental) if you want to apply your own rules to that result.
+:::
+
 ## `Task` — what you get back
 
 `addTask` (and the getters) return a full `Task`, which adds the store-managed fields:
