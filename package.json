@@ -17,6 +17,7 @@
     "check": "npm run typecheck && npm run check:imports"
   },
   "dependencies": {
+    "@fluxgantt/angular": "0.1.0",
     "@fluxgantt/core": "0.15.1",
     "@fluxgantt/react": "0.7.9",
     "@fluxgantt/svelte": "0.1.0",

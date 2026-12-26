@@ -1,0 +1,204 @@
+# Angular
+
+`@fluxgantt/angular` provides standalone `<fg-gantt>` components and `injectFluxGantt` functions
+over the headless engine.
+
+:::warning
+**Early release (0.x).** The API may change in a minor release.
+:::
+
+## Install
+
+```bash
+pnpm add @fluxgantt/angular @fluxgantt/core
+```
+
+- Angular `^22` (signal inputs and outputs; zoneless or zone.js).
+- ESM only.
+- Runtimes without native `Temporal` (Node 22/24, older browsers) also need `@js-temporal/polyfill`
+  assigned to `globalThis.Temporal`. TypeScript needs that package installed too when
+  `skipLibCheck` is `false`, because the types of `@fluxgantt/core` import from it.
+
+## `<fg-gantt>`
+
+```ts
+import { Component } from '@angular/core';
+import { FluxGantt, type TaskInput, type DependencyInput, type TaskMovedEvent } from '@fluxgantt/angular';
+import { toTaskId } from '@fluxgantt/core';
+
+@Component({
+  selector: 'app-plan',
+  imports: [FluxGantt],
+  template: `
+    <fg-gantt
+      [tasks]="tasks"
+      [dependencies]="dependencies"
+      (taskMoved)="onMoved($event)"
+      style="height: 420px"
+    />
+  `,
+})
+export class PlanComponent {
+  readonly tasks: TaskInput[] = [
+    { id: toTaskId('design'), name: 'Design', start: '2026-08-03', end: '2026-08-05', progress: 1, type: 'task' },
+    { id: toTaskId('build'), name: 'Build', start: '2026-08-05', end: '2026-08-10', progress: 0.6, type: 'task' },
+  ];
+  readonly dependencies: DependencyInput[] = [
+    { from: toTaskId('design'), to: toTaskId('build'), type: 'FS' },
+  ];
+
+  onMoved({ task, prevStart }: TaskMovedEvent): void {
+    console.log(`${task.name} moved from ${prevStart}`);
+  }
+}
+```
+
+The host element is the chart container, so size it with ordinary CSS. To use your own element,
+write the attribute form: `<section fgGantt [tasks]="tasks"></section>`.
+
+## Inputs
+
+Every config input (`tasks`, `dependencies`, `calendar`, `viewMode`, `density`, `locale`,
+`ariaLabel`, `messages`, `canvasViewportHeight`, `readOnly`, `enableDependencyDrag`, `rtl`,
+`enableCriticalPath`, `schedulingMode`, `historyLimit`, `initialCollapsed`, `rollup`) is
+**read once**, when the instance is created. The instance is the source of truth afterwards. To
+apply a new value, recreate the component:
+
+```html
+@for (mode of [viewMode()]; track mode) {
+  <fg-gantt [tasks]="tasks" [viewMode]="mode" />
+}
+```
+
+`theme` and `onTaskChange` are live. `theme` defaults to `'light'` rather than core's `'auto'`;
+pass `theme="auto"` to follow the OS.
+
+## Outputs
+
+| Output | Payload |
+|---|---|
+| `ready` | the instance, after the chart is mounted (browser only) |
+| `taskAdded` | `Task` |
+| `taskMoved` | `{ task, prevStart }` |
+| `taskResized` | `{ task, prevDuration }` |
+| `taskProgressed` | `{ task, prevProgress }` |
+| `taskRemoved` | `TaskId` |
+| `taskUpdated` | `TaskUpdatedPayload`, **experimental** (`@beta`), see [`task:updated`](/docs/api#taskupdated-experimental) |
+| `dependencyAdded` | `Dependency` |
+| `dependencyRemoved` | `DependencyId` |
+| `criticalPathComputed` | `TaskId[]` |
+| `taskActivated` | `TaskActivatedPayload` |
+| `taskContextRequested` | `TaskContextRequestedPayload`; call `$event.preventDefault()` to suppress the native menu |
+
+Outputs are synchronous, so `preventDefault()` works.
+
+## The instance
+
+`instance` is a signal holding the full core instance with rendering, viewport and theme methods.
+It is undefined before the component's `ngOnInit`; use `(ready)` for work that needs the DOM.
+
+```ts
+import { Component, viewChild } from '@angular/core';
+import { FluxGantt } from '@fluxgantt/angular';
+import { withIo } from '@fluxgantt/core/io';
+
+@Component({
+  selector: 'app-toolbar',
+  imports: [FluxGantt],
+  template: `
+    <button (click)="exportJson()">Export</button>
+    <fg-gantt />
+  `,
+})
+export class ToolbarComponent {
+  readonly gantt = viewChild.required(FluxGantt);
+
+  exportJson(): void {
+    const instance = this.gantt().instance();
+    if (instance) console.log(withIo(instance).exportJson());
+  }
+}
+```
+
+## `injectFluxGantt`
+
+Use it when you want your own container:
+
+```ts
+import { Component, ElementRef, viewChild } from '@angular/core';
+import { injectFluxGantt, type TaskInput } from '@fluxgantt/angular';
+
+@Component({
+  selector: 'app-own-container',
+  template: '<div #chart></div>',
+})
+export class OwnContainerComponent {
+  readonly tasks: TaskInput[] = [];
+  readonly chart = viewChild<ElementRef<HTMLElement>>('chart');
+  readonly gantt = injectFluxGantt(this.chart, () => ({ tasks: this.tasks }));
+}
+```
+
+Call it in a field initializer or constructor. The config function is read after the first render,
+so return stable array references. The chart follows the element, so it may live inside `@if`.
+Subscribe to events with `this.gantt.instance()?.on(...)`, for example in an `effect`.
+
+## Grid columns and cell editing
+
+:::warning
+**Experimental.** The grid entries are `@beta`, like the [core grid](/docs/concepts/grid-columns)
+they wrap. They may change in any minor release.
+:::
+
+A chart that imports neither entry ships no grid code.
+
+| Entry | Exports | Composes |
+|---|---|---|
+| `@fluxgantt/angular/grid` | `FluxGanttGrid` (`<fg-gantt-grid>`), `injectFluxGanttGrid` | `<fg-gantt>` + [`withGrid`](/docs/concepts/grid-columns) |
+| `@fluxgantt/angular/grid-editing` | `FluxGanttGridEditing` (`<fg-gantt-grid-editing>`), `injectFluxGanttGridEditing` | the above + [`withGridEditing`](/docs/interactions/editing-cells) |
+
+```ts
+import { Component } from '@angular/core';
+import { type GridColumnInput, type ColumnResizedPayload } from '@fluxgantt/angular/grid';
+import { FluxGanttGridEditing } from '@fluxgantt/angular/grid-editing';
+
+@Component({
+  selector: 'app-grid',
+  imports: [FluxGanttGridEditing],
+  template: '<fg-gantt-grid-editing [gridColumns]="columns" (columnResized)="save($event)" />',
+})
+export class GridComponent {
+  // Define column functions once.
+  readonly columns: GridColumnInput[] = [
+    { id: 'name' },
+    { id: 'start' },
+    { id: 'owner', header: 'Owner', value: (task) => String(task.meta?.['owner'] ?? '') },
+  ];
+
+  save({ widths }: ColumnResizedPayload): void {
+    localStorage.setItem('gantt-widths', JSON.stringify(widths));
+  }
+}
+```
+
+| Input / output | Entry | Notes |
+|---|---|---|
+| `gridColumns` | both | A later change is applied with `setGridColumns`, without recreating the chart. Pass a **new array**: in-place mutation is not observed. |
+| `gridOptions` | both | `collapseBelow`, `durationUnit`, `resizable`. Construction-time only. |
+| `columnResized` | both | Widths are not persisted by the library ([recipe](/docs/concepts/grid-columns#persisting-widths)). |
+| `gridEditing` | `/grid-editing` | `activate` and `commitOnBlur` are construction-time only; `isEditable` and `beforeCommit` follow the latest value if set at creation. |
+| `cellEditRequested` | `/grid-editing` | Call `$event.preventDefault()` synchronously to open your own editor. |
+
+A re-apply of `gridColumns` keeps the width the user dragged for every column whose declared
+`width` did not change, and waits while a cell is being edited.
+
+## Zones
+
+The chart is mounted outside Angular's zone, so pointer moves and scrolling do not run change
+detection. Outputs, `onTaskChange` and `beforeCommit` run inside the zone. Listeners you add with
+`instance.on(...)` run wherever core emits: wrap them in `NgZone.run` if a zone.js app needs it.
+
+## Server rendering
+
+The server renders an empty host element; the chart is created headless there and mounted only in
+the browser. `injectFluxGantt` creates nothing on the server.
