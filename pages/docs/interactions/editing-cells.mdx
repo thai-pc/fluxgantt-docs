@@ -1,3 +1,7 @@
+---
+description: "Inline editing of Gantt grid cells: name, dates, duration, progress and custom columns."
+---
+
 # Editing cells
 
 :::warning
@@ -65,9 +69,9 @@ const gantt = withGridEditing(
 );
 ```
 
-In React and Vue, use the `@fluxgantt/react/grid-editing` and `@fluxgantt/vue/grid-editing`
-entries instead of composing by hand (see [React](/docs/frameworks/react#grid-columns-and-cell-editing)
-and [Vue](/docs/frameworks/vue#grid-columns-and-cell-editing)).
+In React, Vue, Svelte and Angular, use the wrapper's `grid-editing` entry (for example
+`@fluxgantt/react/grid-editing`) instead of composing by hand: see [React](/docs/frameworks/react),
+[Vue](/docs/frameworks/vue), [Svelte](/docs/frameworks/svelte) and [Angular](/docs/frameworks/angular).
 
 `withGridEditing` adds three methods:
 

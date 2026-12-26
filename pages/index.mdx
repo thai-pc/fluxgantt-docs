@@ -1,3 +1,8 @@
+---
+title: "TypeScript Gantt chart library for React, Vue, Svelte and Angular"
+description: "MIT-licensed JavaScript/TypeScript Gantt chart library with critical path, a headless engine and React, Vue, Svelte and Angular components."
+---
+
 # FluxGantt [The Modern MIT-Licensed Gantt Chart Library]
 
 TypeScript-first · headless · framework-agnostic. A Gantt engine you embed in your own app —
@@ -8,6 +13,8 @@ DOM required for the engine; it runs in Node, Workers, and tests.
 **0.x.** FluxGantt is on npm and installable; the tiers and API are still stabilizing pre-1.0, so
 a minor bump may change an exported type or an event name.
 :::
+
+![Dragging a task in FluxGantt pushes its successors along with it, in auto scheduling mode](/images/dependency-cascade.gif)
 
 ## Why FluxGantt
 
@@ -33,7 +40,6 @@ a minor bump may change an exported type or an event name.
 ## Install
 
 ```bash
-# Coming soon to npm (see the pre-release note above).
 pnpm add @fluxgantt/core
 # Optional framework wrappers:
 pnpm add @fluxgantt/react   # React 18/19

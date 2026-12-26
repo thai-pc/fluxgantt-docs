@@ -1,3 +1,7 @@
+---
+description: "Drag to move, resize and link tasks in a FluxGantt chart, with mouse, touch or keyboard."
+---
+
 # Drag & Drop
 
 Compose `withInteraction` and FluxGantt wires three drag gestures into every `mount()`
@@ -17,6 +21,8 @@ Interaction is opt-in so a consumer who only needs a static painted chart (a rep
 thumbnail, a print view) never downloads the gesture recognizers. Apply both mixins **before**
 the first `mount()` call — hooks are read at mount time, so composing `withInteraction` onto an
 already-mounted instance takes effect only on the next mount.
+![Dragging a task bar to a new date, snapping to the day grid](/images/drag-task.gif)
+
 
 ## The three gestures
 

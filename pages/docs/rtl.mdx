@@ -1,3 +1,7 @@
+---
+description: "Right-to-left Gantt charts for Arabic, Hebrew, Persian and Urdu."
+---
+
 # Right-to-left charts
 
 FluxGantt can mirror the whole chart for right-to-left locales (Arabic, Hebrew, Persian, Urdu): the
@@ -32,7 +36,7 @@ gantt.mount(document.getElementById('chart')!);
 ```
 
 `withRtl` adds no methods and returns the same instance. Without `rtl: true` it does nothing at all,
-which is why the React and Vue wrappers compose it for you and you only pass the `rtl` prop:
+which is why the React, Vue, Svelte and Angular wrappers compose it for you and you only pass the `rtl` prop:
 
 ```tsx
 <FluxGantt tasks={tasks} rtl locale="ar" />
@@ -40,6 +44,8 @@ which is why the React and Vue wrappers compose it for you and you only pass the
 
 A runnable page with Arabic data (and Hebrew via `?lang=he`) lives in
 [`examples/plain-html-demo/rtl.html`](https://github.com/thai-pc/fluxgantt/blob/master/examples/plain-html-demo/rtl.html).
+![A right-to-left Gantt chart with Arabic task names](/images/rtl-arabic.png)
+
 
 ## What changes
 

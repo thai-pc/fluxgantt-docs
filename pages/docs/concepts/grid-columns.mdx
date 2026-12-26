@@ -1,3 +1,7 @@
+---
+description: "Pinned grid columns next to the Gantt timeline: basic and custom columns, resizing and CSV report export."
+---
+
 # Grid columns
 
 :::warning
@@ -379,10 +383,9 @@ renderers and in the exports.
 - Cells are read-only with `withGrid` alone. Inline editing of the name, start, end, duration,
   progress and custom cells is the separate opt-in mixin `withGridEditing` (since core 0.11.0):
   see [Editing cells](/docs/interactions/editing-cells). There is no sorting or column reordering.
-- The React and Vue wrappers compose the grid through their own entries,
-  `@fluxgantt/react/grid` / `/grid-editing` and `@fluxgantt/vue/grid` / `/grid-editing` (since 0.6.0):
-  see [React](/docs/frameworks/react#grid-columns-and-cell-editing) and
-  [Vue](/docs/frameworks/vue#grid-columns-and-cell-editing).
+- The React, Vue, Svelte and Angular wrappers compose the grid through their own `grid` and
+  `grid-editing` entries: see [React](/docs/frameworks/react), [Vue](/docs/frameworks/vue),
+  [Svelte](/docs/frameworks/svelte) and [Angular](/docs/frameworks/angular).
 - With `config.rollup` set, the rollup provider runs twice per data revision (once for the
   renderer, once for the grid's summary rows).
 - `MAX_GRID_COLUMNS` in `@fluxgantt/core/render` is unrelated (it caps the timeline's **date**
