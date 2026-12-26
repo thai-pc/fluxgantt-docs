@@ -1,9 +1,15 @@
+---
+description: "How FluxGantt computes the critical path (CPM) with lag, lead and a working calendar, in the MIT core."
+---
+
 # Critical Path
 
 The critical path is the chain of unfinished tasks with zero slack — delay any of them and the whole
 project finishes later. FluxGantt computes it with the classic CPM (Critical Path Method):
 topological sort → forward pass (early start/finish) → backward pass (late start/finish) →
 slack. It honors dependency type, lag/lead, and the working calendar.
+![Making a task longer moves the dashed critical path to its chain](/images/critical-path.gif)
+
 
 ## Computing it
 

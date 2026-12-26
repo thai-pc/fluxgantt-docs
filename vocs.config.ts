@@ -21,7 +21,8 @@ export default defineConfig({
   // at the domain root the two agree, so it is left at its default (on; it also emits
   // robots.txt).
   title: 'FluxGantt',
-  description: 'The Modern MIT-Licensed Gantt Chart Library — TypeScript-first, headless, framework-agnostic.',
+  description: 'MIT-licensed TypeScript Gantt chart library: critical path, headless engine, React, Vue, Svelte and Angular.',
+  ogImageUrl: 'https://fluxgantt.thai-pc.com/og.png',
   titleTemplate: '%s · FluxGantt',
   accentColor: 'light-dark(#6366f1, #818cf8)',
   // Vocs 2.x dropped the `font.google` shorthand; load the Google Font via a head <link> instead.
@@ -44,6 +45,7 @@ export default defineConfig({
     { text: 'Comparison', link: '/docs/comparison' },
     { text: 'API', link: '/docs/api' },
     { text: 'GitHub', link: 'https://github.com/thai-pc/fluxgantt' },
+    { text: 'YouTube', link: 'https://www.youtube.com/@FluxFamilyHQ' },
   ],
   socials: [
     { icon: 'github', link: 'https://github.com/thai-pc/fluxgantt' },

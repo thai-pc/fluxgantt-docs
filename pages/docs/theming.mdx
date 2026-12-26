@@ -1,9 +1,15 @@
+---
+description: "Theme the Gantt chart with --fg-* CSS custom properties, BEM classes and light or dark mode."
+---
+
 # Theming
 
 FluxGantt is styled entirely through CSS custom properties (`--fg-*`) and BEM classes
 (`fg-`-prefixed). Every visual property in the SVG renderer is written inline with a token
 fallback, so **the chart renders correctly with zero required host CSS** — you only add CSS to
 *override* the defaults.
+![A FluxGantt chart in the dark theme](/images/theme-dark.png)
+
 
 ## Design tokens
 
@@ -147,7 +153,7 @@ renderers draw it; exported SVG and PNG never contain it.
 }
 ```
 
-The `.fg-gantt` class is the container the React/Vue wrappers put on their root element. The
+The `.fg-gantt` class is the container the React, Vue, Svelte and Angular wrappers put on their root element. The
 vanilla renderer adds **no class to your container** — it only appends its `.fg-timeline` SVG —
 so with `createGantt()` directly, target the element you mounted into (or `:root`) instead:
 
@@ -229,7 +235,7 @@ gantt.getResolvedTheme(); // 'dark'  — what is actually painted
 ```
 
 The initial value can also come from config: `createGantt({ tasks, theme: 'dark' })`. It
-defaults to `'auto'`. The React and Vue wrappers compose `withTheme` for you, expose `theme` as a reactive
+defaults to `'auto'`. The React, Vue, Svelte and Angular wrappers compose `withTheme` for you, expose `theme` as a reactive
 prop, and default it to `'light'` (not `'auto'`) so existing charts do not flip on a dark-mode OS.
 
 ### What `'auto'` does
