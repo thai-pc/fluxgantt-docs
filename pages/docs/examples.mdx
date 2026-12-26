@@ -1,11 +1,11 @@
 ---
-description: "Runnable FluxGantt examples: vanilla TypeScript, React, Vue and a headless Node script, some on StackBlitz."
+description: "Runnable FluxGantt examples: vanilla TypeScript, React, Vue, Svelte, Angular and a headless Node script, on StackBlitz."
 ---
 
 # Examples
 
-Every example below is in the repo: **six vanilla-TypeScript pages, a React app, a Vue app, and a
-headless script that needs no app at all.** Four of them open on StackBlitz with no install
+Every example below is in the repo: **six vanilla-TypeScript pages, React, Vue, Svelte and Angular
+apps, and a headless script that needs no app at all.** All of them open on StackBlitz with no install
 (the first boot takes 1-4 minutes while StackBlitz clones the repo, installs dependencies and
 downloads Rolldown's WebAssembly build); on iOS Safari StackBlitz is best-effort and may ask you to
 tap "Run this project" first:
@@ -15,6 +15,8 @@ tap "Run this project" first:
 | Vanilla TypeScript (all six pages) | [Open the vanilla example on StackBlitz](https://stackblitz.com/github/thai-pc/fluxgantt/tree/stackblitz/vanilla?file=src%2Fmain.ts&title=FluxGantt%20vanilla) |
 | React | [Open the React example on StackBlitz](https://stackblitz.com/github/thai-pc/fluxgantt/tree/stackblitz/react?file=src%2FApp.tsx&title=FluxGantt%20React) |
 | Vue | [Open the Vue example on StackBlitz](https://stackblitz.com/github/thai-pc/fluxgantt/tree/stackblitz/vue?file=src%2FApp.vue&title=FluxGantt%20Vue) |
+| Svelte | [Open the Svelte example on StackBlitz](https://stackblitz.com/github/thai-pc/fluxgantt/tree/stackblitz/svelte?file=src%2FApp.svelte&title=FluxGantt%20Svelte) |
+| Angular | [Open the Angular example on StackBlitz](https://stackblitz.com/github/thai-pc/fluxgantt/tree/stackblitz/angular?file=src%2Fapp.ts&title=FluxGantt%20Angular) |
 | Headless (Node, no DOM) | [Open the headless example on StackBlitz](https://stackblitz.com/github/thai-pc/fluxgantt/tree/stackblitz/headless?file=index.mjs&title=FluxGantt%20headless) |
 
 The StackBlitz projects are generated from the **latest npm release**: at release time,
@@ -22,13 +24,7 @@ The StackBlitz projects are generated from the **latest npm release**: at releas
 branch with `workspace:*` replaced by the published versions. The copies under [`examples/`](https://github.com/thai-pc/fluxgantt/tree/master/examples) track
 `master` and may use API that is not released yet; run those from a clone (below).
 
-:::note
-**Not live yet.** The `stackblitz` branch is written by the release workflow, and the first
-release that runs it has not happened yet, so until then these links return a 404. Run the examples
-from a clone in the meantime.
-:::
-
-Spec §9.1 sets the Wave 1 target at "10+ live examples on StackBlitz". These are **4 StackBlitz
+Spec §9.1 sets the Wave 1 target at "10+ live examples on StackBlitz". These are **6 StackBlitz
 projects** (the six vanilla pages share one project); the remaining examples are the unbuilt demos
 listed at the bottom.
 
@@ -75,6 +71,22 @@ See [React](/docs/frameworks/react).
 [`examples/vue-vite-demo`](https://github.com/thai-pc/fluxgantt/tree/master/examples/vue-vite-demo) ·
 [Open the Vue example on StackBlitz](https://stackblitz.com/github/thai-pc/fluxgantt/tree/stackblitz/vue?file=src%2FApp.vue&title=FluxGantt%20Vue)
 
+## Svelte
+
+`pnpm --filter svelte-vite-demo dev` — the `<FluxGantt>` component with Svelte 5. See
+[Svelte](/docs/frameworks/svelte).
+
+[`examples/svelte-vite-demo`](https://github.com/thai-pc/fluxgantt/tree/master/examples/svelte-vite-demo) ·
+[Open the Svelte example on StackBlitz](https://stackblitz.com/github/thai-pc/fluxgantt/tree/stackblitz/svelte?file=src%2FApp.svelte&title=FluxGantt%20Svelte)
+
+## Angular
+
+`pnpm --filter angular-demo dev` — the `<fg-gantt>` standalone component with Angular 22. See
+[Angular](/docs/frameworks/angular).
+
+[`examples/angular-demo`](https://github.com/thai-pc/fluxgantt/tree/master/examples/angular-demo) ·
+[Open the Angular example on StackBlitz](https://stackblitz.com/github/thai-pc/fluxgantt/tree/stackblitz/angular?file=src%2Fapp.ts&title=FluxGantt%20Angular)
+
 ## Headless — no example app needed
 
 The engine has no DOM dependency, so this is the whole example:
@@ -108,5 +120,5 @@ configuration ships no renderer at all — see [Comparison](/docs/comparison).
 These directories exist in the repo as placeholders and are **empty** — they are planned or
 exploratory features, not missing work in Wave 1:
 
-`svelte-kit-demo` · `vue-nuxt-demo` (MIT wrapper demos, not yet built) · `ms-project-import-demo` ·
+`vue-nuxt-demo` (MIT wrapper demo, not yet built) · `ms-project-import-demo` ·
 `resource-leveling-demo` (Pro) · `ai-auto-schedule-demo` (exploratory, not on the roadmap)
