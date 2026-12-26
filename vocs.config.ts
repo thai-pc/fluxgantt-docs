@@ -92,6 +92,7 @@ export default defineConfig({
       items: [
         { text: 'React', link: '/docs/frameworks/react' },
         { text: 'Vue', link: '/docs/frameworks/vue' },
+        { text: 'Svelte', link: '/docs/frameworks/svelte' },
       ],
     },
     {

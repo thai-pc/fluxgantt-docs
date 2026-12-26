@@ -61,12 +61,22 @@ if (typeof globalThis.Temporal === 'undefined') {
   globalThis.Temporal = Temporal;
 }
 
+/** The names in the `export { ... } from` statements of a svelte-package entry file. */
+function svelteExports(specifier) {
+  const text = readFileSync(fileURLToPath(import.meta.resolve(specifier)), 'utf8');
+  const names = [...text.matchAll(/^export\s*\{([^}]*)\}/gm)].flatMap(([, list]) =>
+    list.split(',').map((name) => name.trim().split(/\s+as\s+/).at(-1)),
+  );
+  return Object.fromEntries(names.map((name) => [name, true]));
+}
+
 const problems = [];
 let checked = 0;
 for (const [specifier, names] of [...wanted].sort(([a], [b]) => a.localeCompare(b))) {
   let mod;
   try {
-    mod = await import(specifier);
+    // Svelte packages ship `.svelte` files that Node cannot load: read the entry's export list.
+    mod = specifier.startsWith('@fluxgantt/svelte') ? svelteExports(specifier) : await import(specifier);
   } catch (error) {
     problems.push(`${specifier}: does not resolve in the installed package (${error.code ?? error.message})`);
     continue;
