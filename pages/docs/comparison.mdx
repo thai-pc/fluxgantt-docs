@@ -19,7 +19,7 @@ Bryntum or SVAR PRO. They are mature products and FluxGantt's Pro tier does not 
 editions now. What none of those MIT editions includes is a **critical path**, and FluxGantt's does.
 Add a headless engine that runs in Node and Workers, a small tree-shakable bundle, WCAG 2.1 AA
 checked with axe in CI, and a licence that never charges extra for SaaS use. That combination is
-the gap FluxGantt is built for. The details are in [Licences and pricing](#licences-and-pricing-november-2026).
+the gap FluxGantt is built for. The details are in [Licences and pricing](#licences-and-pricing-december-2026).
 
 And if you are choosing purely on bundle size, read the Frappe row honestly: **Frappe Gantt is
 smaller than a fully-interactive FluxGantt chart.** It is smaller because it does considerably
@@ -32,8 +32,8 @@ less. That trade is laid out below rather than hidden.
 <tr><th>Library</th><th>JS (gzip)</th><th>CSS (gzip)</th><th>Total (gzip)</th></tr>
 </thead>
 <tbody>
-<tr><td><code>dhtmlx-gantt@10.0.3</code> (Community, MIT)</td><td>176.53 KiB</td><td>49.65 KiB</td><td><strong>226.18 KiB</strong></td></tr>
-<tr><td><code>frappe-gantt@1.2.2</code></td><td>13.15 KiB</td><td>1.74 KiB</td><td><strong>14.89 KiB</strong></td></tr>
+<tr><td><code>dhtmlx-gantt@10.1.2</code> (Community, MIT)</td><td>273.45 KiB</td><td>62.61 KiB</td><td><strong>336.06 KiB</strong></td></tr>
+<tr><td><code>frappe-gantt@1.4.2</code></td><td>14.12 KiB</td><td>1.74 KiB</td><td><strong>15.86 KiB</strong></td></tr>
 <tr><td>Bryntum Gantt</td><td colSpan={3}>Not independently measurable — see below</td></tr>
 <tr><td>FluxGantt — <code>createGantt()</code> only</td><td>{/*sz:hello.2*/}9.05{/*/sz*/} KiB</td><td>0</td><td><strong>{/*sz:hello.2*/}9.05{/*/sz*/} KiB</strong></td></tr>
 <tr><td>FluxGantt — <code>+ withRender</code></td><td>{/*sz:render.2*/}16.63{/*/sz*/} KiB</td><td>0</td><td><strong>{/*sz:render.2*/}16.63{/*/sz*/} KiB</strong></td></tr>
@@ -71,12 +71,12 @@ emits. One known bias remains: `size-limit` subtracts a fixed 32 B calibration s
 IIFE, so ESM figures read about 12 B lower than the true bundle. The competitor rows are not
 adjusted for any of this: they are whole published entry files gzipped at level 9, with no
 bundler and no calibration, so the two methods are comparable in spirit but not byte-identical.
-None of this changes any conclusion on this page (the nearest comparison, Frappe at 14.89 KiB
+None of this changes any conclusion on this page (the nearest comparison, Frappe at 15.86 KiB
 against an editable FluxGantt chart at {/*sz:editable.2*/}22.11{/*/sz*/} KiB, is a gap of several KiB).
 
-**Frappe is smaller, and that is fine.** 14.89 KiB buys you finish-to-start dependencies drawn as
+**Frappe is smaller, and that is fine.** 15.86 KiB buys you finish-to-start dependencies drawn as
 arrows and drag-to-move. It does not buy you a critical path, other dependency types, lag/lead, a
-working calendar, or types. FluxGantt at {/*sz:editable.2*/}22.11{/*/sz*/} KiB buys all of those. The comparison worth making
+working-hours calendar, or types. FluxGantt at {/*sz:editable.2*/}22.11{/*/sz*/} KiB buys all of those. The comparison worth making
 is not "who is smaller" but "what does each byte buy" — and the interesting row is the first one:
 FluxGantt's headless engine is **{/*sz:hello.2*/}9.05{/*/sz*/} KiB** with no renderer at all, which is the configuration a
 server-side scheduler or a test suite actually imports.
@@ -97,12 +97,12 @@ This is the other half of the pitch, and it is more than "ships a `.d.ts`".
 |---|---|---|---|
 | Written in | TypeScript | JavaScript | JavaScript |
 | Type definitions | Source of truth | Hand-maintained `.d.ts` | **None shipped** |
-| `any` in the public surface | None | 167 occurrences in `dhtmlxgantt.d.ts` | n/a |
+| `any` in the public surface | None | 198 occurrences in `dhtmlxgantt.d.ts` | n/a |
 | ID safety | Branded `TaskId` / `ResourceId` — never interchangeable | `string \| number` | untyped |
 | Strict null checks | Enforced repo-wide | — | — |
 
 The `any` count is `grep -c ": any" codebase/dhtmlxgantt.d.ts` on the tarball measured above. It
-is not a criticism of the people who wrote it — hand-maintaining 7,757 lines of declarations for a
+is not a criticism of the people who wrote it — hand-maintaining 9,982 lines of declarations for a
 JavaScript codebase is how that number happens. It is the argument for generating types from
 TypeScript source instead.
 
@@ -125,7 +125,7 @@ else's data.
 
 Verified against the tarballs measured above, not against vendor feature grids. Where a cell says
 ❌ for Frappe it is because the capability is absent from its source, not merely undocumented — for
-instance `frappe-gantt@1.2.2` accepts no `parent` field on a task (so there is no hierarchy to roll
+instance `frappe-gantt@1.4.2` accepts no `parent` field on a task (so there is no hierarchy to roll
 up), and its only touch listener is a double-tap detector in `bar.js`, not a drag path.
 
 | | FluxGantt (MIT) | dhtmlx Community (MIT) | dhtmlx PRO | Bryntum | Frappe (MIT) |
@@ -133,7 +133,7 @@ up), and its only touch listener is a double-tap detector in `bar.js`, not a dra
 | Dependency types | FS / SS / FF / SF + lag/lead | all four | all four | all four | **FS only** |
 | Critical path | ✅ CPM | ❌ PRO only¹ | ✅ | ✅ | ❌ |
 | Hierarchy + summary rollup | ✅ | ✅ | ✅ | ✅ | ❌ |
-| Working calendar | ✅ Temporal, DST-correct | ✅ | ✅ | ✅ | ❌ |
+| Working calendar | ✅ Temporal, DST-correct | ❌ PRO only | ✅ | ✅ | partial (ignored days) |
 | Headless / runs in Node | ✅ | ❌ DOM-coupled | ❌ | ❌ | ❌ |
 | Framework-agnostic core | ✅ | ❌ | ❌ | ❌ | ✅ |
 | React / Vue wrappers | ✅ first-party | ❌ | ✅ | ✅ | ❌ |
@@ -145,25 +145,25 @@ up), and its only touch listener is a double-tap detector in `bar.js`, not a dra
 | Export | JSON / CSV / SVG / PNG | limited | + PDF, MS Project | + PDF, MS Project | ❌ |
 | Resource view + leveling | Pro (not yet shipped) | ❌ | ✅ | ✅ | ❌ |
 | Baselines | Pro (not yet shipped) | ❌ | ✅ | ✅ | ❌ |
-| MS Project XML I/O | Pro (not yet shipped) | ✅ | ✅ | ✅ | ❌ |
-| Price (list, 2026-11) | **$0, MIT** | $0, MIT | from $799 perpetual² | $699 / $1,100 per dev per year² | $0, MIT |
+| MS Project XML I/O | Pro (not yet shipped) | ✅ online service | ✅ | ✅ | ❌ |
+| Price (list, 2026-12) | **$0, MIT** | $0, MIT | from $799 perpetual² | $699 / $1,100 per dev per year² | $0, MIT |
 
 ¹ dhtmlx Gantt 10 moved the Community edition to MIT but keeps auto-scheduling, critical path and
 resource planning in PRO ([DHTMLX Gantt 10.0](https://dhtmlx.com/blog/dhtmlx-gantt-10-0/), 2026-06).
 This cell previously read ✅.
-² See [Licences and pricing](#licences-and-pricing-november-2026) for tiers, SaaS terms and sources.
+² See [Licences and pricing](#licences-and-pricing-december-2026) for tiers, SaaS terms and sources.
 
 ³ The grid-column and inline-editing cells for the other libraries come from their vendor documentation, not from the tarball check the rest of this table uses.
 
-## Licences and pricing (November 2026)
+## Licences and pricing (December 2026)
 
-List prices read on 2026-11-11 and 2026-11-12. Vendors change these often, so check the linked
+List prices read on 2026-12-26. Vendors change these often, so check the linked
 page before you rely on a figure.
 
 | | Free edition | Paid entry price | Model | SaaS use |
 |---|---|---|---|---|
 | **FluxGantt** | MIT, includes critical path | Pro: about $600–800 per developer (**planned, not yet on sale**) | Perpetual, 12 months of updates, optional renewal | Allowed in MIT; the Pro licence will allow it with no OEM surcharge |
-| [dhtmlx Gantt](https://dhtmlx.com/docs/products/dhtmlxGantt/#licensing) | MIT Community since v10 (2026-06-11), no critical path | PRO from $799 (1 dev, 1 project) | Perpetual + 1 year of updates | "Upon request for a fee" |
+| [dhtmlx Gantt](https://dhtmlx.com/docs/products/dhtmlxGantt/#licensing) | MIT Community since v10 (2026-06-11), no critical path | PRO from $799 (1 dev, 1 project) | Perpetual + 1 year of support | Enterprise ($2,999) and Ultimate tiers; Commercial on request |
 | [Bryntum Gantt](https://bryntum.com/store/gantt/) | MIT Community since 8.0.0 (2026-11-03); critical path, baselines, MS Project import and PDF export are Enterprise ([changelog](https://bryntum.com/products/gantt/changelog/)) | Business $699, Enterprise $1,100 per dev per year | Perpetual licence, support renews at the original price | Requires an OEM licence (quoted) |
 | [SVAR Gantt](https://svar.dev/react/gantt/pricing) | MIT core, no critical path | PRO from $749 (1 dev) | Perpetual + 1 year, renewal 70–80% | Not in the $749 tier; from the $1,899 Application tier |
 | [Syncfusion Gantt](https://www.syncfusion.com/sales/pricing) | Community License (under $1M revenue, up to 5 devs) | $959 per dev per year | Subscription | — |
@@ -177,7 +177,8 @@ and its planned Pro licence is meant to remove the SaaS surcharge.
 - **Maturity.** dhtmlx has shipped for over a decade against thousands of production apps.
   FluxGantt is pre-1.0 (on npm since 2026-09).
 - **Pro-tier features do not exist yet.** Resource leveling, baselines, constraints and MS Project
-  XML are Wave 2. If you need them now, dhtmlx Community already ships MS Project I/O — for free.
+  XML are Wave 2. If you need them now, dhtmlx Community already offers MS Project import and export
+  for free, through DHTMLX's online service.
 - **Frappe is smaller and simpler.** If all you need is bars and FS arrows, it is less library to
   own.
 - **The grid is young.** [Grid columns](/docs/concepts/grid-columns) shipped in core 0.9.0;
