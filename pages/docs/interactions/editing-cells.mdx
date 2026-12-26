@@ -15,6 +15,12 @@ MIT core, not Pro.
 editors: a user can rename a task, type a new start or end date, change the duration or set the
 progress without leaving the chart, with the mouse, the keyboard or a touch screen.
 
+![The Start cell of the Design task open as a date editor](/images/grid-edit-date.png)
+
+A value that cannot be stored keeps the editor open and says why:
+
+![The Progress editor holding 150, with the message: Enter a value from 0 to 100](/images/grid-edit-error.png)
+
 ```ts
 import { createGantt } from '@fluxgantt/core';
 import { withRender } from '@fluxgantt/core/render';
