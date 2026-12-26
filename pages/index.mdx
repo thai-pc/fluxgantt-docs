@@ -21,8 +21,8 @@ a minor bump may change an exported type or an event name.
   `--fg-*` custom-property fallback — the chart renders correctly even if you ship no
   stylesheet. Override the tokens when you want to theme it.
 - **Framework-agnostic core, idiomatic wrappers.** `@fluxgantt/core` imports no framework.
-  `@fluxgantt/react` and `@fluxgantt/vue` give you a real `<FluxGantt>` component + hook /
-  composable.
+  `@fluxgantt/react`, `@fluxgantt/vue` and `@fluxgantt/svelte` give you a real `<FluxGantt>`
+  component.
 - **Correct dates.** All date/time math goes through the Temporal API — timezone- and
   DST-correct, not native `Date` guesswork.
 - **Accessible by construction.** The critical path is distinguished by a dashed outline, not
@@ -38,6 +38,7 @@ pnpm add @fluxgantt/core
 # Optional framework wrappers:
 pnpm add @fluxgantt/react   # React 18/19
 pnpm add @fluxgantt/vue     # Vue 3
+pnpm add @fluxgantt/svelte  # Svelte 5
 ```
 
 ## Quick start
@@ -101,7 +102,7 @@ Bryntum still win, how every number was measured, and the script that re-measure
 
 | Tier | Price | Includes |
 |---|---|---|
-| **Core** (MIT) | Free | Rendering, dependencies (FS/SS/FF/SF), hierarchy, critical path, React/Vue (Svelte/Angular planned), export PNG/SVG/JSON/CSV |
+| **Core** (MIT) | Free | Rendering, dependencies (FS/SS/FF/SF), hierarchy, critical path, React/Vue/Svelte (Angular planned), export PNG/SVG/JSON/CSV |
 | **Pro** (perpetual) | About $600–800/dev, **planned, not yet on sale** | Resource view + leveling, baselines, constraints, MS Project XML I/O, PDF branding. 12 months of updates, optional renewal. Use in SaaS products allowed, no OEM surcharge |
 
 Only the **Core** tier is documented here — it is the only tier that exists today. There is no

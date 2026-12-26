@@ -1,0 +1,172 @@
+# Svelte
+
+`@fluxgantt/svelte` provides a `<FluxGantt>` Svelte 5 component and a `createFluxGantt` attachment
+over the headless engine.
+
+:::warning
+**Early release (0.x).** The API may change in a minor release.
+:::
+
+## Install
+
+```bash
+pnpm add @fluxgantt/svelte @fluxgantt/core
+```
+
+- Svelte `^5.29.0`.
+- ESM only. The package ships `.svelte` files, so it needs a Svelte-aware bundler (Vite, SvelteKit)
+  and, for TypeScript, `"moduleResolution": "bundler"`.
+- Runtimes without native `Temporal` (Node 22/24, older browsers) also need `@js-temporal/polyfill`
+  assigned to `globalThis.Temporal`. TypeScript needs that package installed too when
+  `skipLibCheck` is `false`, because the types of `@fluxgantt/core` import from it.
+
+## `<FluxGantt>`
+
+```svelte
+<script lang="ts">
+  import { FluxGantt, type TaskInput, type DependencyInput } from '@fluxgantt/svelte';
+  import { toTaskId } from '@fluxgantt/core';
+
+  const tasks: TaskInput[] = [
+    { id: toTaskId('design'), name: 'Design', start: '2026-08-03', end: '2026-08-05', progress: 1, type: 'task' },
+    { id: toTaskId('build'), name: 'Build', start: '2026-08-05', end: '2026-08-10', progress: 0.6, type: 'task' },
+  ];
+  const dependencies: DependencyInput[] = [
+    { from: toTaskId('design'), to: toTaskId('build'), type: 'FS' },
+  ];
+</script>
+
+<FluxGantt
+  {tasks}
+  {dependencies}
+  style="height: 420px"
+  onTaskMoved={(task, prevStart) => console.log(`${task.name} moved from ${prevStart}`)}
+/>
+```
+
+## Props
+
+The props are the engine's `GanttConfig`, the event callbacks and any `<div>` attribute.
+
+Every `GanttConfig` prop (`tasks`, `dependencies`, `calendar`, `viewMode`, `density`, `locale`,
+`ariaLabel`, `messages`, `canvasViewportHeight`, `readOnly`, `enableDependencyDrag`,
+`enableCriticalPath`, `schedulingMode`, `historyLimit`, `initialCollapsed`, `rollup`, `rtl`) is
+**read once**, when the instance is created. The instance is the source of truth afterwards. To
+apply a new value, remount with `{#key}`:
+
+```svelte
+{#key viewMode}
+  <FluxGantt {tasks} {viewMode} />
+{/key}
+```
+
+`theme` and the callbacks are reactive. `theme` defaults to `'light'` rather than core's `'auto'`;
+pass `theme="auto"` to follow the OS.
+
+Any other attribute (`class`, `style` as a string, `id`, DOM event handlers) goes to the root
+`<div class="fg-gantt">`.
+
+## Callbacks
+
+| Prop | Arguments |
+|---|---|
+| `onTaskAdded` | `(task)` |
+| `onTaskMoved` | `(task, prevStart)` |
+| `onTaskResized` | `(task, prevDuration)` |
+| `onTaskProgressed` | `(task, prevProgress)` |
+| `onTaskRemoved` | `(taskId)` |
+| `onTaskUpdated` | `(payload)`, **experimental** (`@beta`), see [`task:updated`](/docs/api#taskupdated-experimental) |
+| `onDependencyAdded` | `(dependency)` |
+| `onDependencyRemoved` | `(dependencyId)` |
+| `onCriticalPathComputed` | `(criticalTaskIds)` |
+| `onTaskActivated` | `(payload)` |
+| `onTaskContextRequested` | `(payload)`; call `payload.preventDefault()` synchronously to suppress the native menu |
+| `onTaskChange` | the engine's catch-all |
+
+## The instance
+
+`bind:this` gives the component, and its `instance` property is the real `GanttInstance`:
+
+```svelte
+<script lang="ts">
+  import { FluxGantt } from '@fluxgantt/svelte';
+  import { withIo } from '@fluxgantt/core/io';
+
+  let chart: ReturnType<typeof FluxGantt>;
+
+  const exportJson = () => console.log(withIo(chart.instance).exportJson());
+</script>
+
+<button onclick={() => chart.instance.zoomTo('week')}>Week</button>
+<button onclick={exportJson}>Export</button>
+<FluxGantt bind:this={chart} tasks={[]} />
+```
+
+## `createFluxGantt`
+
+Use the attachment when you want your own element:
+
+```svelte
+<script lang="ts">
+  import { createFluxGantt } from '@fluxgantt/svelte';
+
+  // `config` is read once, except `theme` and the callbacks, which are read from this object live.
+  const gantt = createFluxGantt({ tasks: [] });
+</script>
+
+<div {@attach gantt.attach}></div>
+```
+
+For a reactive `theme`, pass a getter: `createFluxGantt({ get theme() { return theme; } })`.
+Detaching unmounts the chart but does not destroy the instance.
+
+## Grid columns and cell editing
+
+:::warning
+**Experimental.** The grid entries are `@beta`, like the [core grid](/docs/concepts/grid-columns)
+they wrap. They may change in any minor release.
+:::
+
+A chart that imports neither entry ships no grid code.
+
+| Entry | Exports | Composes |
+|---|---|---|
+| `@fluxgantt/svelte/grid` | `FluxGanttGrid`, `createFluxGanttGrid` | `<FluxGantt>` + [`withGrid`](/docs/concepts/grid-columns) |
+| `@fluxgantt/svelte/grid-editing` | `FluxGanttGridEditing`, `createFluxGanttGridEditing` | the above + [`withGridEditing`](/docs/interactions/editing-cells) |
+
+```svelte
+<script lang="ts">
+  import { FluxGanttGridEditing, type GridColumnInput } from '@fluxgantt/svelte/grid-editing';
+
+  // Define column functions once: a new function identity re-applies the columns and warns.
+  const columns: GridColumnInput[] = [
+    { id: 'name' },
+    { id: 'start' },
+    { id: 'owner', header: 'Owner', value: (task) => String(task.meta?.['owner'] ?? '') },
+  ];
+</script>
+
+<FluxGanttGridEditing
+  tasks={[]}
+  gridColumns={columns}
+  onColumnResized={({ widths }) => localStorage.setItem('gantt-widths', JSON.stringify(widths))}
+/>
+```
+
+| Prop | Entry | Notes |
+|---|---|---|
+| `gridColumns` | both | A later change is applied with `setGridColumns`, without a remount. |
+| `gridOptions` | both | `collapseBelow`, `durationUnit`, `resizable`. Construction-time only. |
+| `onColumnResized` | both | Widths are not persisted by the library ([recipe](/docs/concepts/grid-columns#persisting-widths)). |
+| `gridEditing` | `/grid-editing` | `activate` and `commitOnBlur` are construction-time only; `isEditable` and `beforeCommit` follow the latest prop if set at creation. |
+| `onCellEditRequested` | `/grid-editing` | Call `payload.preventDefault()` synchronously to open your own editor. |
+
+A re-apply of `gridColumns` keeps the width the user dragged for every column whose declared
+`width` did not change, and waits while a cell is being edited. `chart.instance` also carries
+`getGridColumns`, `setGridColumns`, `resizeGridColumn`, `exportGridCsv` and, with editing,
+`startCellEdit`, `cancelCellEdit` and `isEditingCell`.
+
+## SvelteKit
+
+The components render an empty `<div>` on the server and mount in the browser. The instance is
+still created on the server, so server rendering with tasks on Node needs the Temporal polyfill.

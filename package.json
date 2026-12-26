@@ -19,6 +19,7 @@
   "dependencies": {
     "@fluxgantt/core": "0.15.1",
     "@fluxgantt/react": "0.7.9",
+    "@fluxgantt/svelte": "0.1.0",
     "@fluxgantt/vue": "0.8.1"
   },
   "devDependencies": {
@@ -26,6 +27,7 @@
     "@types/react": "^19.0.2",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "svelte": "^5.63.0",
     "typescript": "^6.0.3",
     "vocs": "^2.10.0",
     "vue": "^3.4.0",
