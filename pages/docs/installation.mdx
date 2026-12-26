@@ -17,6 +17,7 @@ break in a minor only for a security fix or a documented-behaviour fix. Pin a mi
 | `@fluxgantt/react` | A `<FluxGantt>` React component + `useFluxGantt` hook. |
 | `@fluxgantt/vue` | A `<FluxGantt>` Vue 3 component + `useFluxGantt` composable. |
 | `@fluxgantt/svelte` | A `<FluxGantt>` Svelte 5 component + `createFluxGantt` attachment. |
+| `@fluxgantt/angular` | A `<fg-gantt>` Angular 22 component + `injectFluxGantt` function. |
 
 The wrappers depend on `@fluxgantt/core` — you do not install it separately when using a
 wrapper, but you may still import types/helpers (e.g. `toTaskId`) from it.
@@ -35,6 +36,9 @@ pnpm add @fluxgantt/vue
 
 # Svelte
 pnpm add @fluxgantt/svelte
+
+# Angular
+pnpm add @fluxgantt/angular
 ```
 
 npm / yarn work too (`npm install @fluxgantt/core`, `yarn add @fluxgantt/core`).
@@ -82,7 +86,7 @@ ships in no 5.x release (verified absent from 5.7.3 and 5.9.3), so it would brea
 TypeScript 5 consumer outright. We will drop the import once native `Temporal` is in the
 DOM/ES lib baseline that our supported TypeScript range covers.
 
-Wrapper peer versions: React `^18.2 || ^19`, Vue `^3.4`, Svelte `^5.29`.
+Wrapper peer versions: React `^18.2 || ^19`, Vue `^3.4`, Svelte `^5.29`, Angular `^22`.
 
 ## Run from source
 

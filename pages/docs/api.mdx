@@ -48,14 +48,15 @@ all of them must be applied **before the first `mount()`**: `mount()` reads the 
 hooks at mount time, so composing `withInteraction` onto an already-mounted instance takes
 effect only on the next mount.
 
-The React, Vue and Svelte wrappers compose `withRender` + `withInteraction` + `withEditHooks` + `withViewport` + `withTheme` + `withRtl` for you,
+The React, Vue, Svelte and Angular wrappers compose `withRender` + `withInteraction` + `withEditHooks` + `withViewport` + `withTheme` + `withRtl` for you,
 and forward every `GanttConfig` field. All of them are construction-time only except `onTaskChange` and `theme`, which are
 reactive. The one deliberate deviation from "unset means core default": the wrappers' `theme` defaults to `'light'`, not
 `'auto'` (wrapper charts have always been light); pass `theme="auto"` to follow the OS. The grid is opt-in there too: the
-`/grid` and `/grid-editing` entries of `@fluxgantt/react` and `@fluxgantt/vue` (since 0.6.0) and `@fluxgantt/svelte` (since 0.1.0), all experimental, add `withGrid`
+`/grid` and `/grid-editing` entries of `@fluxgantt/react` and `@fluxgantt/vue` (since 0.6.0) and `@fluxgantt/svelte` and `@fluxgantt/angular` (since 0.1.0), all experimental, add `withGrid`
 and `withGridEditing` to that composition ([React](/docs/frameworks/react#grid-columns-and-cell-editing),
 [Vue](/docs/frameworks/vue#grid-columns-and-cell-editing),
-[Svelte](/docs/frameworks/svelte#grid-columns-and-cell-editing)).
+[Svelte](/docs/frameworks/svelte#grid-columns-and-cell-editing),
+[Angular](/docs/frameworks/angular#grid-columns-and-cell-editing)).
 
 ## `GanttConfig`
 
@@ -417,7 +418,7 @@ gantt.on('task:context-requested', (p) => {
   the focused row (the pinned label column, in both modes), an anchor for a popover.
 - **`preventDefault()`** suppresses the native context menu (mouse, keyboard, and Android's touch
   menu) only if you call it synchronously inside the listener. With no listener, or a listener that does not
-  call it, the browser menu opens as usual. This is deliberate: the React, Vue and Svelte wrappers
+  call it, the browser menu opens as usual. This is deliberate: the framework wrappers
   subscribe to every event, so "a listener exists" says nothing about whether you want the menu.
 - **Right-click does not select** the task. Call `gantt.select(payload.taskId)` yourself if you want that.
 - **Read-only charts still emit both events.** The event means "the user asked to open this

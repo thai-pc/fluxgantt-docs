@@ -61,8 +61,8 @@ if (typeof globalThis.Temporal === 'undefined') {
   globalThis.Temporal = Temporal;
 }
 
-/** The names in the `export { ... } from` statements of a svelte-package entry file. */
-function svelteExports(specifier) {
+/** The names in the `export { ... }` statements of a built entry file. */
+function staticExports(specifier) {
   const text = readFileSync(fileURLToPath(import.meta.resolve(specifier)), 'utf8');
   const names = [...text.matchAll(/^export\s*\{([^}]*)\}/gm)].flatMap(([, list]) =>
     list.split(',').map((name) => name.trim().split(/\s+as\s+/).at(-1)),
@@ -75,8 +75,8 @@ let checked = 0;
 for (const [specifier, names] of [...wanted].sort(([a], [b]) => a.localeCompare(b))) {
   let mod;
   try {
-    // Svelte packages ship `.svelte` files that Node cannot load: read the entry's export list.
-    mod = specifier.startsWith('@fluxgantt/svelte') ? svelteExports(specifier) : await import(specifier);
+    // Svelte files and partially compiled Angular cannot load in Node: read the entry's export list.
+    mod = /^@fluxgantt\/(svelte|angular)/.test(specifier) ? staticExports(specifier) : await import(specifier);
   } catch (error) {
     problems.push(`${specifier}: does not resolve in the installed package (${error.code ?? error.message})`);
     continue;

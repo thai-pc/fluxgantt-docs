@@ -93,6 +93,7 @@ export default defineConfig({
         { text: 'React', link: '/docs/frameworks/react' },
         { text: 'Vue', link: '/docs/frameworks/vue' },
         { text: 'Svelte', link: '/docs/frameworks/svelte' },
+        { text: 'Angular', link: '/docs/frameworks/angular' },
       ],
     },
     {
