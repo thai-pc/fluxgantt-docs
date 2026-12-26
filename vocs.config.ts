@@ -24,6 +24,9 @@ export default defineConfig({
   description: 'MIT-licensed TypeScript Gantt chart library: critical path, headless engine, React, Vue, Svelte and Angular.',
   ogImageUrl: 'https://fluxgantt.thai-pc.com/og.png',
   titleTemplate: '%s · FluxGantt',
+  // The mark matches the one in public/og.png. favicon.ico covers clients that ignore SVG icons.
+  iconUrl: '/favicon.svg',
+  logoUrl: { light: '/logo-light.svg', dark: '/logo-dark.svg' },
   accentColor: 'light-dark(#6366f1, #818cf8)',
   // Vocs 2.x dropped the `font.google` shorthand; load the Google Font via a head <link> instead.
   head: {
@@ -33,7 +36,11 @@ export default defineConfig({
     // production does not have yet). Every URL Vocs emits is already root-relative, so the tag
     // buys nothing.
     base: false,
+    meta: { themeColor: '#6366f1' },
     link: [
+      { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
+      { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+      { rel: 'manifest', href: '/site.webmanifest' },
       { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
       { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: 'anonymous' },
       { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap' },
