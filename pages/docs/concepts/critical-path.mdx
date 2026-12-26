@@ -22,7 +22,7 @@ if the graph somehow contains a cycle (normal `linkTasks` usage can't create one
 [Dependencies](/docs/concepts/dependencies)). Calling it also emits `critical-path:computed`
 with the critical task ids.
 
-Scheduling is as-soon-as-possible: [`task.constraint`](/docs/concepts/tasks) is not applied.
+Scheduling is as-soon-as-possible, adjusted by [`task.constraint`](/docs/concepts/tasks#constraints).
 
 ## `CriticalPathResult`
 
