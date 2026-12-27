@@ -49,13 +49,30 @@ does not parse, a `progress` outside `0..1` or an `id` already in use. See
 | `color` | `string` | Whitelist-validated (valid CSS color) before it reaches the DOM. |
 | `meta` | `Record<string, unknown>` | Free-form user data. Untrusted when displayed. |
 
-:::warning
-**`constraint` does not move anything yet.** It is validated, stored and round-tripped through JSON
-export/import (CSV leaves it out), but the chart, the cascade and `gantt.computeCriticalPath()`
-ignore it: a task marked `must-start-on` is scheduled like any other. Constraint scheduling is
-planned for the Pro tier, which is not on sale. The standalone `computeCriticalPath()` accepts a
-`resolveConstraint` option (experimental) if you want to apply your own rules to that result.
-:::
+## Constraints
+
+Since `@fluxgantt/core` 0.16.0, a `constraint` affects the critical path and the `'auto'` cascade.
+It does not rewrite the task's own `start` and `end`, so the bar stays where you put it.
+
+```ts
+gantt.addTask({
+  name: 'Release',
+  start: '2026-09-07',
+  end: '2026-09-09',
+  constraint: { kind: 'start-no-earlier-than', date: '2026-09-07' },
+});
+```
+
+| `kind` | Effect |
+|---|---|
+| `must-start-on`, `must-finish-on` | Pins the task to the date. The cascade does not push it. |
+| `start-no-earlier-than`, `finish-no-earlier-than` | The task cannot be scheduled earlier. |
+| `start-no-later-than`, `finish-no-later-than` | Nothing moves. Missing the date gives negative slack and puts the task on the critical path. |
+| `asap` | The default behaviour. |
+| `alap` | Accepted and stored, but **not applied**. |
+
+A `date` means the same instant as it does in `start` and `end`. Conflicts between a constraint and
+a dependency are not reported by [`withConflicts`](/docs/api); they show up as negative slack.
 
 ## `Task` — what you get back
 

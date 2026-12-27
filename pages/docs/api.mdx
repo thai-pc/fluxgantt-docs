@@ -325,7 +325,7 @@ cascade does. A dependency arrow that visibly runs backwards from or to a summar
 be reported, and the reverse can also happen. Leaf-to-leaf dependencies are unaffected.
 
 Conflicts come back in a stable order (kind, then id). The payload carries only ids, enums and
-numbers, never task names. Cycles, task constraints and resource over-allocation are not Core
+numbers, never task names. Cycles, constraint violations and resource over-allocation are not Core
 conflicts. Pass `withConflicts(instance, { kinds: ['dependency-violation'] })` to opt out of a
 kind. The set of kinds may grow in minor releases, so keep a default branch in any
 `switch (conflict.kind)`.

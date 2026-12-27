@@ -174,7 +174,7 @@ are respected ([Working calendar](/docs/concepts/working-calendar)).
   edits are rejected on it.
 - When a date was snapped, the announcement says so ("Start: Jan 12, 2026, next working day").
 
-The cascade and the critical path behave exactly as they do for any `updateTask()` or
+Constraints, the cascade and the critical path behave exactly as they do for any `updateTask()` or
 `resizeTask()` from your own code: the editor adds no scheduling logic of its own.
 
 ## Validation and messages
@@ -467,7 +467,7 @@ the classes `fg-grid__editor-host`, `fg-grid__editor` (the `<input>`) and `fg-gr
 
 A chart that does not compose `withGridEditing` pays nothing for it: every other composition is
 byte-identical. `+ withRender + withInteraction + withGrid + withGridEditing` measures
-{/*sz:gridedit.2*/}29.55{/*/sz*/} KiB gzip (a report-only fixture), and every opt-in mixin composed is
-{/*sz:everything.2*/}39.77{/*/sz*/} KiB against a hard limit of 41.5 KiB. The editor itself is the lazy
+{/*sz:gridedit.2*/}29.76{/*/sz*/} KiB gzip (a report-only fixture), and every opt-in mixin composed is
+{/*sz:everything.2*/}39.96{/*/sz*/} KiB against a hard limit of 41.5 KiB. The editor itself is the lazy
 chunk above. These sizes exclude the Temporal polyfill (~45.8 KiB gzip), which runtimes without
 native Temporal (Node 22/24, older browsers) need.
